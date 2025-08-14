@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>15 अगस्त – बच्चों के लिए भोजन सेवा</title>
+<style>
+  :root{
+    --saff:#ff9933; --green:#138808; --ink:#222; --muted:#6b7280;
+    --card:#ffffff; --shadow: 0 12px 30px rgba(0,0,0,.12);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color:var(--ink); background:linear-gradient(180deg,var(--saff),#fff,var(--green)) fixed;
+  }
+  header{
+    position:sticky; top:0; z-index:10;
+    padding:14px 16px; text-align:center; font-weight:800; color:#fff;
+    background:linear-gradient(90deg,var(--saff),#ffffff 50%, var(--green));
+    text-shadow:0 1px 2px rgba(0,0,0,.25);
+  }
+  .wrap{max-width:720px; margin:18px auto; padding:0 16px;}
+  .card{
+    background:var(--card); border-radius:18px; box-shadow:var(--shadow); overflow:hidden;
+  }
+  .hero{
+    position:relative; aspect-ratio: 16/9; width:100%; overflow:hidden;
+    background:#eee;
+  }
+  .hero img{
+    width:100%; height:100%; object-fit:cover;
+    filter:saturation(1.05) contrast(1.02);
+  }
+  .hero::after{
+    content:""; position:absolute; inset:auto -10% -1px -10%;
+    height:60px; background:#fff; border-bottom-left-radius:24px; border-bottom-right-radius:24px;
+  }
+  .content{padding:18px 18px 8px}
+  .content p{font-size:1.05rem; line-height:1.75rem; margin:10px 0; color:#374151}
+  .callout{font-weight:700; margin:14px 0 4px}
+  .qr-wrap{padding:12px 18px 22px; display:flex; flex-direction:column; align-items:center; gap:10px}
+  .qr{
+    width:230px; height:230px; border-radius:14px; background:#fff; box-shadow:var(--shadow);
+    display:grid; place-items:center; padding:10px;
+  }
+  .qr img{max-width:100%; max-height:100%; display:block; border-radius:8px}
+  .badge{
+    display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px;
+    background:#f3f4f6; color:#111827; font-weight:600; box-shadow:0 2px 8px rgba(0,0,0,.06);
+  }
+  .btn{
+    display:inline-block; margin-top:8px; padding:14px 20px; border-radius:12px;
+    text-decoration:none; font-weight:800; color:#fff; background:var(--saff);
+    box-shadow:0 10px 20px rgba(255,153,51,.25);
+    transition:transform .08s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn:hover{background:#e5821b}
+  footer{ text-align:center; color:#1f2937; padding:18px 0 28px; font-weight:600}
+  .sub{font-size:.92rem; color:var(--muted); margin-top:6px}
+</style>
+</head>
+<body>
+
+<header>🇮🇳 15 अगस्त – बच्चों के लिए एक नेक पहल</header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="hero">
+      <img
+        src="https://images.unsplash.com/photo-1551445520-6337b430b6b5?q=80&w=1600&auto=format&fit=crop"
+        alt="बच्चे खुशी से भोजन करते हुए">
+    </div>
+
+    <div class="content">
+      <p><b>इस स्वतंत्रता दिवस</b> पर, हम <b>1000+ गरीब और ज़रूरतमंद बच्चों</b> के लिए
+        पौष्टिक भोजन की व्यवस्था कर रहे हैं। आपका छोटा-सा योगदान भी उनके लिए <b>बड़ी मुस्कान</b>
+        बन सकता है।</p>
+      <p>कृपया नीचे दिए गए <b>QR</b> को स्कैन करें या <b>Donate Now</b> बटन से सीधे UPI ऐप पर जाएँ।
+        राशि आप अपनी सुविधा से भर सकते हैं।</p>
+    </div>
+
+    <div class="qr-wrap">
+      <span class="badge">📷 QR Code – Scan to Donate</span>
+      <div class="qr">
+        <img id="qrImg" alt="UPI QR Code">
+      </div>
+
+      <a id="upiBtn" class="btn" href="#">
+        अभी मदद करें – UPI पेमेंट
+      </a>
+      <div class="sub">UPI ID: <b>kkdhakaad@ybl</b></div>
+    </div>
+  </section>
+</main>
+
+<footer>आपकी मदद से किसी बच्चे का भविष्य रोशन हो सकता है। धन्यवाद! 🙏</footer>
+
+<script>
+  // PhonePe UPI deep link
+  const upiLink = "upi://pay?pa=kkdhakaad@ybl&pn=Donation&cu=INR";
+
+  // QR image generate
+  const qrApi = "https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=" + encodeURIComponent(upiLink);
+  document.getElementById("qrImg").src = qrApi;
+
+  // Button link
+  const btn = document.getElementById("upiBtn");
+  btn.href = upiLink;
+  btn.target = "_blank";
+</script>
+
+</body>
+</html>
